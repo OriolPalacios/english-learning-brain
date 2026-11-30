@@ -108,7 +108,8 @@ Do not automatically run the five-item review. The scheduled activity for the ch
 
 ### Choose the evaluation mode
 
-- `review`, `practice`, `study five`, or no explicit exam language: use the five-item review.
+- `guided practice`, writing coaching, or a guided session: use Workflow 4.
+- `review`, `study five`, or retention practice: use the five-item review.
 - `exam`, `test`, `diagnostic`, `progress test`, or a scheduled evaluation activity: use formal assessment.
 
 When ambiguous, use the five-item review because it is shorter and formative.
@@ -171,17 +172,17 @@ Map the request to a purpose:
 - vocabulary-specific: `vocabulary`
 - broad exam: `mixed`
 
-Call `english.generate_assessment`. Default to 10 items.
+Call `english.generate_assessment`. Default to 10 items. For broad exams validate coverage against the balanced blueprint in the rubrics before starting.
 
 ### Step 2: administer
 
 For each returned item:
 
-1. Use the suggested mode unless it is impossible in the current modality.
+1. Use the suggested mode when compatible with the declared exam blueprint. If the generated plan is homogeneous, follow the fallback in the rubrics.
 2. Ask one prompt and do not reveal the answer.
 3. Do not teach before grading.
 4. Do not give hints in formal mode. If one is requested, provide the smallest useful cue and cap the score at 1.
-5. Record every answer immediately.
+5. Record every answer immediately. Acknowledge receipt without revealing scores, answers or corrections until the final item.
 
 ### Step 3: grade
 
@@ -221,3 +222,13 @@ The learner may mention terms while discussing a book without asking for a forma
 4. Continue the original conversation; do not force a quiz.
 
 If intent is unclear and storage would materially change the user's persistent learning record, ask one concise question: `Lo guardo para tus repasos?`
+
+## Workflow 4: guided writing with integrated retrieval
+
+1. Read the database contract and rubrics. Query open errors, pending items and recent reviews; read active insights. Reuse the learner's existing session duration. Do not generate a separate daily plan simply to obtain targets.
+2. Choose a writing objective from recent evidence (e.g. conditionals, participial clauses, argument cohesion). Select compatible lexical targets using the deterministic ordering in the database contract. Avoid repeating an already practiced target within the same session unless a correction needs immediate consolidation.
+3. Construct one exercise at a time: correct or transform a sentence and replace a noun, verb, adjective or phrase with a compatible stored target. For example, rewrite a sentence with a third conditional and use a previously stored synonym. Keep meaning and register natural; omit the lexical constraint when no suitable target exists.
+4. Begin with an explicit target when needed, then use a meaning cue without the word, then an original sentence or short paragraph. Do not treat a supplied target as a requested hint or independent recall. If the learner requests a hint during a scored retrieval attempt, apply the ordinary hint cap.
+5. Give immediate feedback separately on grammar, lexical form/meaning, collocation and naturalness. Ask for a corrected attempt when useful, without extending the session beyond the agreed time.
+6. Store reusable errors using log_error. For independently elicited, separately scorable stored items, use record_review with the actual mode and a supported origin (see contract); never fabricate a plan ID or double-count a retry as independent retention. For assisted usage, preserve evidence in a durable insight or supported metadata without advancing independent retrieval mastery solely from assisted work.
+7. Close with a short summary of practiced targets and evidence. Carry unpracticed targets forward through the existing queue. No additional homework or sessions.

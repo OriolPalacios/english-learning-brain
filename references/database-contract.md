@@ -411,3 +411,24 @@ The `english` schema is private by default:
 - The connected Supabase MCP project session performs administrative coaching operations.
 
 Do not add public policies or grants during normal use.
+
+## Read-only guided practice candidates
+
+Use the configured learner slug (fictional placeholder below). Read open errors and recent reviews using the existing queries above. Select vocabulary candidates without generating or mutating a daily plan:
+
+```sql
+select li.id, li.kind, li.canonical_form, li.meaning_es, li.definition_en,
+       ms.status, ms.stage, ms.due_at, ms.productive_mastery,
+       (select max(re.reviewed_at) from english.review_events re where re.item_id=li.id) as last_reviewed_at
+from english.learning_items li
+join english.memory_states ms on ms.item_id=li.id
+join english.learners l on l.id=li.learner_id
+where l.slug='example_learner' and li.active and ms.status <> 'suspended'
+  and li.kind in ('word','phrase','phrasal_verb','collocation','idiom','error_pattern')
+order by case when ms.due_at <= now() then 0 else 1 end,
+         ms.due_at asc nulls last, ms.productive_mastery asc nulls last,
+         last_reviewed_at asc nulls first, li.id
+limit 50;
+```
+
+Read active insights from the configured learner's context or the documented insight store. Use the candidate ordering with contextual compatibility and recurrent high-confidence errors as described in the guided workflow. Do not alter due dates. Before recording guided evidence, verify the deployed record_review origin contract; if no suitable origin is supported, preserve evidence via save_insight rather than inventing an origin or plan ID. Use metadata to distinguish supplied targets, contextual cues and independent recall. Broad assessment blueprint v2 requires backend mode/score compatibility; the documented generator signature alone does not guarantee it. No migration is included in this repository.

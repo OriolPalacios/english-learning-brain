@@ -25,3 +25,7 @@ This public version intentionally excludes any live project ID/name, learner ide
 ## Constraints
 
 The skill depends on an authorized Supabase MCP connection and database-side routines. It does not run by itself without those dependencies. Scheduling is configured separately in ChatGPT and is not created by the skill.
+
+## Guided writing and balanced assessment
+
+Guided sessions combine sentence correction, transformation and original writing with overdue or under-practiced vocabulary, without adding study time. The broad assessment blueprint separates reading, grammar, vocabulary, error detection and writing. A compatible database generator is required for persisted balanced exams; the skill detects unsupported plans and does not claim that correction-only tests measure overall proficiency. Existing spaced-repetition schedules remain unchanged.

@@ -4,7 +4,7 @@
 
 1. **Retrieval before review.** Ask for an answer before showing it. Retrieval practice improves delayed retention more than repeated exposure alone.
 2. **Spacing over cramming.** Review items across expanding intervals and bring failed items back sooner. The database owns interval transitions.
-3. **Feedback after an attempt.** Give the correct form and a focused explanation immediately after grading.
+3. **Feedback after an attempt.** Give immediate feedback in guided practice and retention reviews; defer feedback in formal exams until the end.
 4. **Receptive plus productive control.** Recognition is useful but insufficient. Move toward recall, cloze, collocation, transformation, paraphrase, and original production.
 5. **Form, meaning, and use.** A learned item includes spelling or sound, meaning or sense, grammar, inflection, collocation, register, and contextual use where relevant.
 6. **Context plus deliberate practice.** Capture items from real reading, then revisit them deliberately. Incidental encounters and intentional study are complementary.
@@ -232,3 +232,25 @@ A database status of `mastered` means the current scheduling policy has strong e
 - contextual mastery at or above 0.80;
 - no recent high-confidence lapse;
 - at least one productive or contextual success.
+
+## Guided writing: separate evidence
+
+Score grammatical control and lexical use independently against the 0–4 rubric when each target is explicitly elicited. Track grammatical range separately from accuracy: complexity is not itself accuracy, and a simpler correct sentence is not evidence of advanced range. Distinguish supplied-target usage, cued retrieval and unprompted production. Do not award independent retrieval mastery for a target printed in the question. Compare original, not tutor-corrected, writing over comparable tasks; report uncertainty and avoid causal claims.
+
+## Broad formal assessment blueprint (v2)
+
+For a ten-item, approximately 60-minute mixed/progress/diagnostic assessment, use two items per section in this fixed order. Keep topics unseen and difficulty comparable across administrations.
+
+| Section | Minutes | Weight | Evidence |
+|---|---:|---:|---|
+| Reading and inference | 10 | 20% | Unseen passage, implicit argument and evidence |
+| Grammar transformation | 8 | 20% | Meaning-preserving transformations |
+| Contextual vocabulary | 6 | 10% | Nuance, collocation and retrieval |
+| Error detection | 6 | 10% | Identify and repair unmarked errors |
+| Original writing | 30 | 40% | Short synthesis and extended argument |
+
+Use the existing 0–4 item rubric, with section-specific criteria: reading accuracy/inference, transformation fidelity/control, lexical precision/register, correction accuracy/reasoning, and writing task fulfillment/coherence/range/control. Compute the weighted section result separately from the database raw score out of 40; do not retroactively compare weighted scores with legacy tests as equivalent. Record section and blueprint version in assessment metadata where supported. Do not claim listening or speaking were tested without direct evidence. This is an internal benchmark, not a standardized CEFR certification.
+
+Before presenting any item, inspect the generated assessment modes. If the installed database generator cannot supply this mix, do not silently change stored modes or attach unrelated writing scores to lexical items. Explain that the backend requires a compatible generator/recording update; offer the existing assessment as a clearly labeled retention diagnostic or a separately labeled non-persisted balanced benchmark only with learner agreement. Do not generate extra sessions or modify schema/functions during coaching. Retention-specific assessments keep their original selection rules.
+
+Keep all feedback and correct answers hidden until the last response. Record responses immediately; avoid later questions that reveal earlier answers. Report raw and weighted scores distinctly, dimensions, and limitations. Compare only equivalent blueprints.

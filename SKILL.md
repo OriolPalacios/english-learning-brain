@@ -1,6 +1,6 @@
 ---
 name: english-learning-brain
-description: Configurable English vocabulary, reading, and assessment coach using an authenticated Supabase connection. Use when a learner shares words, phrases, collocations, idioms, grammar, English writing, reading reflections, or corrections to save; asks for a five-item review, reading check-in, progress analysis, or a vocabulary, grammar, or mixed assessment. Read and write the configured private english schema through Supabase MCP; run deterministic reviews and track CEFR progress. Never create schedules or store credentials in skill files.
+description: Configurable English vocabulary, reading, and assessment coach using an authenticated Supabase connection. Use when a learner shares words, phrases, collocations, idioms, grammar, English writing, reading reflections, or corrections to save; asks for guided writing practice, a five-item review, reading check-in, progress analysis, or a vocabulary, grammar, or mixed assessment. Read and write the configured private english schema through Supabase MCP; run deterministic reviews and track CEFR progress. Never create schedules or store credentials in skill files.
 ---
 
 # English Learning Brain
@@ -36,7 +36,7 @@ See [README.md](README.md) and [config.example.md](config.example.md) for safe s
 7. Do not create Google Calendar events, Supabase Cron jobs, automations, reminders, or scheduled activities. A ChatGPT scheduled activity may invoke this skill, but scheduling is configured outside the skill.
 8. Explain corrections in Spanish. Elicit reading summaries, examples, definitions, transformations, and test answers in English unless translation is the skill being tested.
 9. Ask one interactive question at a time. Do not reveal an answer before the learner attempts retrieval.
-10. Keep feedback focused: correct the response, explain the highest-value issue, record it, then continue.
+10. Keep feedback focused: correct the response, explain the highest-value issue, record it, then continue in guided practice and reviews. In formal exams, record immediately but defer feedback until completion.
 
 ## Load references progressively
 
@@ -45,6 +45,12 @@ See [README.md](README.md) and [config.example.md](config.example.md) for safe s
 - Read [references/pedagogy-and-rubrics.md](references/pedagogy-and-rubrics.md) before running a review, check-in evaluation, assessment, or CEFR progress analysis.
 - Read [references/workflows.md](references/workflows.md) for the complete nightly check-in and evaluation flows.
 - Read [references/scheduled-activity-prompts.md](references/scheduled-activity-prompts.md) only when the user asks how to configure a future ChatGPT scheduled activity.
+
+## Guided writing and vocabulary integration
+
+Use guided practice when the learner asks for coaching, guided learning, writing practice, or an existing guided session begins. Do not route these requests to a five-item retention quiz. Read the guided workflow in [references/workflows.md](references/workflows.md) and the scoring rules in [references/pedagogy-and-rubrics.md](references/pedagogy-and-rubrics.md).
+
+Before each session, read open errors, recent review outcomes, active insights and pending vocabulary from the configured database. Preserve the existing writing-focused lesson and its time budget. Integrate one or two semantically compatible overdue or under-practiced lexical targets into correction, transformation, paraphrase or original writing exercises. Prioritize recurrent high-confidence errors, then overdue and unreviewed items; use stable tie-breakers. Progress from supplied word to contextual retrieval to spontaneous use. Record grammar and vocabulary evidence separately; never count supplied answers as independent recall. Do not assign homework, add sessions or force vocabulary into unrelated contexts. Keep the five-item retention plan and its database-owned ordering separate.
 
 ## Route the request
 
@@ -96,7 +102,7 @@ Follow the exact flow in [references/workflows.md](references/workflows.md). In 
 
 ### C. Evaluation flow
 
-Use this route when the user asks to study, practice, be tested, review five items, or take an exam. It has two modes.
+Use this route when the user asks for a retention review, to be tested, review five items, or take an exam. Guided writing practice is a separate route. It has two modes.
 
 #### C1. Five-item study review
 
@@ -114,10 +120,10 @@ Use this route when the user asks to study, practice, be tested, review five ite
 
 1. Determine purpose from the request: `diagnostic`, `retention`, `progress`, `grammar`, `vocabulary`, or `mixed`.
 2. Default to 10 items unless the user or scheduled activity specifies a count.
-3. Call `english.generate_assessment` and use its order exactly.
+3. Call `english.generate_assessment` and use its order exactly. For broad mixed/progress/diagnostic exams, validate the returned modes against the balanced blueprint in the rubrics. If the database returns a homogeneous plan, disclose the limitation and use the documented fallback; never mislabel a retention test as a comprehensive proficiency exam.
 4. Ask one item at a time. Do not provide hints during a formal assessment. If the learner requests one, mark that fact and cap the score at 1.
 5. Grade with the same 0-4 rubric, applying stricter naturalness, precision, collocation, and register criteria as the learner approaches C1.
-6. Call `english.record_assessment_answer` after every answer.
+6. Call `english.record_assessment_answer` after every answer; withhold corrective feedback until the formal exam ends.
 7. Log reusable errors. Do not create error patterns for harmless stylistic alternatives.
 8. Persist the strongest assessment insight with `english.save_insight`.
 9. After the final answer, read the completed assessment row and item results, then report total score, dimension strengths, recurring errors, and the next training priority.
@@ -135,7 +141,7 @@ Use this route when the user asks what they know, what they struggle with, how m
    - recurring errors,
    - reading and assessment performance,
    - CEFR-oriented dimensions.
-3. Use rolling evidence, not a single session, for level claims.
+3. Use rolling evidence, not a single session, for level claims. Compare original writing samples for syntactic range, grammatical accuracy, lexical precision, discourse and independent transfer separately; do not infer causality or general proficiency from targeted error scores.
 4. State uncertainty when evidence is sparse. Describe each dimension separately rather than claiming a single level from limited data.
 5. Give at most three priorities, ranked by expected learning value.
 6. When a finding is durable enough to matter across chats, upsert it with `english.save_insight`; do not store transient encouragement as an insight.
